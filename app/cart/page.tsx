@@ -61,26 +61,26 @@ export default function CartPage() {
 
   function getNextTierMessage(): string | null {
     if (totalItems >= 20) return null;
-    if (totalItems >= 10) return `Add ${20 - totalItems} more item(s) to unlock 15% discount`;
-    if (totalItems >= 5) return `Add ${10 - totalItems} more item(s) to unlock 10% discount`;
-    return `Add ${5 - totalItems} more item(s) to unlock 5% discount`;
+    if (totalItems >= 10) return `Agrega ${20 - totalItems} artículo(s) más para desbloquear 15% de descuento`;
+    if (totalItems >= 5) return `Agrega ${10 - totalItems} artículo(s) más para desbloquear 10% de descuento`;
+    return `Agrega ${5 - totalItems} artículo(s) más para desbloquear 5% de descuento`;
   }
 
   const nextTierMsg = getNextTierMessage();
 
   return (
     <Box>
-      <Typography variant="h4" sx={{ fontWeight:800,mb:0.5,letterSpacing:"-0.5px" }}>Your Cart</Typography>
+      <Typography variant="h4" sx={{ fontWeight:800,mb:0.5,letterSpacing:"-0.5px" }}>Tu carrito</Typography>
       <Typography variant="body2" sx={{ color:"text.secondary",mb:4 }}>
-        {items.length === 0 ? "No items yet" : `${totalItems} item(s) in your cart`}
+        {items.length === 0 ? "Sin artículos aún" : `${totalItems} artículo(s) en tu carrito`}
       </Typography>
 
       {items.length === 0 ? (
         <Box sx={{ textAlign:"center",py:10 }}>
           <ShoppingBagOutlinedIcon sx={{ fontSize:80,color:"text.disabled",mb:2 }}/>
-          <Typography variant="h6" sx={{ color:"text.secondary",mb:1 }}>Your cart is empty</Typography>
-          <Typography variant="body2" sx={{ color:"text.secondary",mb:3 }}>Start shopping to add items</Typography>
-          <Button component={Link} href="/" variant="contained" sx={{ borderRadius:"10px",px:4 }}>Browse Products</Button>
+          <Typography variant="h6" sx={{ color:"text.secondary",mb:1 }}>Tu carrito está vacío</Typography>
+          <Typography variant="body2" sx={{ color:"text.secondary",mb:3 }}>Empieza a comprar para agregar artículos</Typography>
+          <Button component={Link} href="/" variant="contained" sx={{ borderRadius:"10px",px:4 }}>Ver productos</Button>
         </Box>
       ) : (
         <Box sx={{ display:"flex",gap:4,flexDirection:{xs:"column",lg:"row"},alignItems:"flex-start" }}>
@@ -96,17 +96,17 @@ export default function CartPage() {
             elevation={0}
             sx={{ width:{xs:"100%",lg:340},flexShrink:0,borderRadius:"20px",border:"1px solid",borderColor:"divider",p:3,position:{lg:"sticky"},top:88 }}
           >
-            <Typography variant="h6" sx={{ fontWeight:700,mb:3 }}>Order Summary</Typography>
+            <Typography variant="h6" sx={{ fontWeight:700,mb:3 }}>Resumen del pedido</Typography>
 
             <Box sx={{ display:"flex",flexDirection:"column",gap:2 }}>
               <Box sx={{ display:"flex",justifyContent:"space-between" }}>
-                <Typography variant="body2" sx={{ color:"text.secondary" }}>Subtotal ({totalItems} items)</Typography>
-                <Typography data-testid="cart-subtotal" variant="body2" sx={{ fontWeight:600 }}>${subtotal.toFixed(2)}</Typography>
+                <Typography variant="body2" sx={{ color:"text.secondary" }}>Subtotal ({totalItems} artículos)</Typography>
+                <Typography data-testid="cart-subtotal" variant="body2" sx={{ fontWeight:600 }}>Bs {subtotal.toFixed(2)}</Typography>
               </Box>
 
               <Box sx={{ display:"flex",justifyContent:"space-between",alignItems:"center" }}>
                 <Box sx={{ display:"flex",alignItems:"center",gap:1 }}>
-                  <Typography variant="body2" sx={{ color:"text.secondary" }}>Discount</Typography>
+                  <Typography variant="body2" sx={{ color:"text.secondary" }}>Descuento</Typography>
                   <Chip
                     data-testid="cart-discount-rate"
                     label={`${(discountRate * 100).toFixed(0)}% off`}
@@ -116,7 +116,7 @@ export default function CartPage() {
                   />
                 </Box>
                 <Typography data-testid="cart-discount" variant="body2" sx={{ fontWeight:600,color:"success.main" }}>
-                  -${discount.toFixed(2)}
+                  -Bs {discount.toFixed(2)}
                 </Typography>
               </Box>
 
@@ -125,7 +125,7 @@ export default function CartPage() {
               <Box sx={{ display:"flex",justifyContent:"space-between" }}>
                 <Typography variant="body1" sx={{ fontWeight:800 }}>Total</Typography>
                 <Typography data-testid="cart-total" variant="body1" sx={{ fontWeight:800,color:"secondary.main" }}>
-                  ${total.toFixed(2)}
+                  Bs {total.toFixed(2)}
                 </Typography>
               </Box>
             </Box>
@@ -146,15 +146,15 @@ export default function CartPage() {
                 severity="success"
                 sx={{ mt:2.5,borderRadius:"12px",fontSize:12 }}
               >
-                Maximum 15% discount applied!
+                ¡Descuento máximo del 15% aplicado!
               </Alert>
             )}
 
             <Button fullWidth variant="contained" size="large" sx={{ mt:3,borderRadius:"12px",py:1.5,fontWeight:700 }}>
-              Proceed to Checkout
+              Proceder al pago
             </Button>
             <Button fullWidth component={Link} href="/" variant="text" sx={{ mt:1,borderRadius:"12px",color:"text.secondary" }}>
-              Continue Shopping
+              Continuar comprando
             </Button>
           </Paper>
         </Box>

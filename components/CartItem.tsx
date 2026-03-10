@@ -46,7 +46,7 @@ export default function CartItem({ item, onUpdate }: { item: CartItemData; onUpd
       <Box sx={{ width:72,height:72,bgcolor:bgColor,borderRadius:"10px",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:28 }}>📦</Box>
       <Box sx={{ flexGrow:1,minWidth:0 }}>
         <Typography variant="body1" sx={{ fontWeight:600,color:"text.primary",mb:0.5 }}>{item.product.name}</Typography>
-        <Typography variant="body2" sx={{ color:"text.secondary" }}>${item.product.price.toFixed(2)} each</Typography>
+        <Typography variant="body2" sx={{ color:"text.secondary" }}>Bs {item.product.price.toFixed(2)} c/u</Typography>
       </Box>
       <Box sx={{ display:"flex",alignItems:"center",gap:0.5 }}>
         <IconButton size="small" onClick={()=>handleQuantityChange(quantity-1)} disabled={loading||quantity<=1} sx={{ border:"1px solid",borderColor:"divider",borderRadius:"8px",width:32,height:32 }}>
@@ -57,8 +57,8 @@ export default function CartItem({ item, onUpdate }: { item: CartItemData; onUpd
           <AddIcon fontSize="small"/>
         </IconButton>
       </Box>
-      <Typography variant="body1" sx={{ fontWeight:700,color:"secondary.main",minWidth:72,textAlign:"right" }}>${(item.product.price*quantity).toFixed(2)}</Typography>
-      <Button data-testid="cart-item-remove" onClick={handleRemove} disabled={loading} color="error" size="small" startIcon={<DeleteOutlineIcon/>} sx={{ minWidth:"auto",borderRadius:"8px",px:1 }}>Remove</Button>
+      <Typography variant="body1" sx={{ fontWeight:700,color:"secondary.main",minWidth:72,textAlign:"right" }}>Bs {(item.product.price*quantity).toFixed(2)}</Typography>
+      <Button data-testid="cart-item-remove" onClick={handleRemove} disabled={loading} color="error" size="small" startIcon={<DeleteOutlineIcon/>} sx={{ minWidth:"auto",borderRadius:"8px",px:1 }}>Eliminar</Button>
     </Paper>
   );
 }

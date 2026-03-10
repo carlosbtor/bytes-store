@@ -34,9 +34,9 @@ export default function AddToCartSection({ product }: { product: Product }) {
         body:JSON.stringify({productId:product.id,quantity}),
       });
       const data = await res.json();
-      if (res.ok) setMessage({ text:"Added to cart!", ok:true });
-      else setMessage({ text:data.error||"Failed to add to cart", ok:false });
-    } catch { setMessage({ text:"Network error", ok:false }); }
+      if (res.ok) setMessage({ text:"¡Agregado al carrito!", ok:true });
+      else setMessage({ text:data.error||"Error al agregar al carrito", ok:false });
+    } catch { setMessage({ text:"Error de red", ok:false }); }
     finally { setLoading(false); }
   }
 
@@ -44,7 +44,7 @@ export default function AddToCartSection({ product }: { product: Product }) {
     <Box sx={{ display:"flex",flexDirection:"column",gap:2 }}>
       {inStock && (
         <Box sx={{ display:"flex",alignItems:"center",gap:1 }}>
-          <Typography variant="body2" sx={{ color:"text.secondary",mr:1 }}>Qty:</Typography>
+          <Typography variant="body2" sx={{ color:"text.secondary",mr:1 }}>Cant.:</Typography>
           <IconButton
             size="small"
             onClick={()=>setQuantity(Math.max(1,quantity-1))}
@@ -89,7 +89,7 @@ export default function AddToCartSection({ product }: { product: Product }) {
         startIcon={<ShoppingCartIcon/>}
         sx={{ borderRadius:"12px",py:1.5,px:4,fontWeight:700,alignSelf:"flex-start" }}
       >
-        {loading ? "Adding…" : inStock ? "Add to Cart" : "Out of Stock"}
+        {loading ? "Agregando…" : inStock ? "Agregar al carrito" : "Sin stock"}
       </Button>
     </Box>
   );

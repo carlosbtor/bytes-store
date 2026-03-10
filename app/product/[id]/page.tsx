@@ -15,7 +15,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   const { id } = await params;
   const productId = parseInt(id);
   if (isNaN(productId)) notFound();
-  const product = db.select().from(products).where(eq(products.id, productId)).get();
+  const product = await db.select().from(products).where(eq(products.id, productId)).get();
   if (!product) notFound();
 
   const inStock = product.stock > 0;
@@ -25,14 +25,10 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   return (
     <Box>
       {/* Breadcrumb */}
-      <Box
-        component={Link}
-        href="/"
-        sx={{ display:"inline-flex",alignItems:"center",gap:0.5,color:"text.secondary",textDecoration:"none",mb:3,"&:hover":{color:"text.primary"} }}
-      >
-        <ArrowBackIosNewIcon sx={{ fontSize:13 }}/>
-        <Typography variant="body2" sx={{ fontWeight:500 }}>Back to Products</Typography>
-      </Box>
+      <Link href="/" style={{ display:"inline-flex",alignItems:"center",gap:4,color:"inherit",textDecoration:"none",marginBottom:24 }}>
+        <ArrowBackIosNewIcon sx={{ fontSize:13, color:"text.secondary" }}/>
+        <Typography variant="body2" sx={{ fontWeight:500, color:"text.secondary","&:hover":{color:"text.primary"} }}>Volver a productos</Typography>
+      </Link>
 
       <Paper elevation={0} sx={{ borderRadius:"20px",border:"1px solid",borderColor:"divider",overflow:"hidden",maxWidth:900,mx:"auto" }}>
         <Box sx={{ display:"flex",flexDirection:{xs:"column",md:"row"} }}>
@@ -48,7 +44,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                 {product.name}
               </Typography>
               <Chip
-                label={inStock ? "In Stock" : "Out of Stock"}
+                label={inStock ? "En stock" : "Sin stock"}
                 color={inStock ? "success" : "error"}
                 size="small"
                 sx={{ flexShrink:0,mt:0.5 }}
@@ -65,16 +61,16 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
             <Box sx={{ display:"flex",alignItems:"center",gap:4,mb:3 }}>
               <Box>
-                <Typography variant="caption" sx={{ color:"text.secondary",display:"block",mb:0.5 }}>Price</Typography>
+                <Typography variant="caption" sx={{ color:"text.secondary",display:"block",mb:0.5 }}>Precio</Typography>
                 <Typography variant="h4" sx={{ fontWeight:800,color:"secondary.main",letterSpacing:"-0.5px" }}>
-                  ${product.price.toFixed(2)}
+                  Bs {product.price.toFixed(2)}
                 </Typography>
               </Box>
               {inStock && (
                 <Box>
-                  <Typography variant="caption" sx={{ color:"text.secondary",display:"block",mb:0.5 }}>Available</Typography>
+                  <Typography variant="caption" sx={{ color:"text.secondary",display:"block",mb:0.5 }}>Disponible</Typography>
                   <Typography variant="body1" sx={{ fontWeight:700,color:"success.main" }}>
-                    {product.stock} units
+                    {product.stock} unidades
                   </Typography>
                 </Box>
               )}

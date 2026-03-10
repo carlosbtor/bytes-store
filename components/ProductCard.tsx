@@ -49,9 +49,9 @@ export default function ProductCard({ product, onCartUpdate }: ProductCardProps)
         body: JSON.stringify({ productId: product.id, quantity: 1 }),
       });
       const data = await res.json();
-      if (res.ok) { setSnack({ msg: "Added to cart!", ok: true }); onCartUpdate?.(); }
-      else { setSnack({ msg: data.error || "Failed to add to cart", ok: false }); }
-    } catch { setSnack({ msg: "Network error", ok: false }); }
+      if (res.ok) { setSnack({ msg: "¡Agregado al carrito!", ok: true }); onCartUpdate?.(); }
+      else { setSnack({ msg: data.error || "Error al agregar al carrito", ok: false }); }
+    } catch { setSnack({ msg: "Error de red", ok: false }); }
     finally { setLoading(false); }
   }
 
@@ -62,7 +62,7 @@ export default function ProductCard({ product, onCartUpdate }: ProductCardProps)
           <Typography sx={{ fontSize:56,lineHeight:1 }}>📦</Typography>
           {!inStock && (
             <Box sx={{ position:"absolute",inset:0,bgcolor:"rgba(255,255,255,0.75)",display:"flex",alignItems:"center",justifyContent:"center" }}>
-              <Chip label="Out of Stock" color="error" size="small" />
+              <Chip label="Sin stock" color="error" size="small" />
             </Box>
           )}
         </Box>
@@ -72,16 +72,16 @@ export default function ProductCard({ product, onCartUpdate }: ProductCardProps)
           </Typography>
           <Box sx={{ display:"flex",alignItems:"center",justifyContent:"space-between" }}>
             <Typography data-testid="product-card-price" variant="h6" sx={{ fontWeight:700,color:"secondary.main" }}>
-              ${product.price.toFixed(2)}
+              Bs {product.price.toFixed(2)}
             </Typography>
             <Typography data-testid="product-card-stock" variant="caption" sx={{ color:inStock?"success.main":"error.main",fontWeight:600 }}>
-              {inStock ? `${product.stock} left` : "Out of stock"}
+              {inStock ? `${product.stock} disponibles` : "Sin stock"}
             </Typography>
           </Box>
         </CardContent>
         <CardActions sx={{ px:2,pb:2,pt:0 }}>
           <Button data-testid="product-add-to-cart" fullWidth variant={inStock?"contained":"outlined"} disabled={!inStock||loading} onClick={handleAddToCart} startIcon={<ShoppingCartIcon fontSize="small"/>} sx={{ borderRadius:"10px",py:1 }}>
-            {loading ? "Adding…" : inStock ? "Add to Cart" : "Unavailable"}
+            {loading ? "Agregando…" : inStock ? "Agregar al carrito" : "No disponible"}
           </Button>
         </CardActions>
       </Card>
